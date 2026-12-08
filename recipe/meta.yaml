@@ -17,6 +17,7 @@ build:
 requirements:
   host:
     - python {{ python_min }}
+    - uv-build >=0.13.6,<0.14
     - setuptools-scm
     - pytest-runner
     - pip
@@ -25,7 +26,7 @@ requirements:
     - python-dotenv
     - django
     - python >={{ python_min }}
-    - wagtail >=6.3
+    - wagtail >=7.4
 
 test:
   imports:
