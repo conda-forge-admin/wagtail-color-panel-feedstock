@@ -1,13 +1,13 @@
 {% set name = "wagtail-color-panel" %}
-{% set version = "1.8.1" %}
+{% set version = "2.0.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: aca26f8b7178ff596aa2eac8982167396bbbc222fadbae4b6b1f18291b33473a
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: f9acdecad7e0365ab3b0c7e03eca167e01945a86541269d7bb3b4e3b56e59b78
 
 build:
   noarch: python
@@ -17,6 +17,7 @@ build:
 requirements:
   host:
     - python {{ python_min }}
+    - uv-build >=0.13.6,<0.14
     - setuptools-scm
     - pytest-runner
     - pip
@@ -25,7 +26,7 @@ requirements:
     - python-dotenv
     - django
     - python >={{ python_min }}
-    - wagtail >=6.3
+    - wagtail >=7.4
 
 test:
   imports:
